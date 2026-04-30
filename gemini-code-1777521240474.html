@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SPHERE | 域 | スフィア</title>
+    <style>
+        :root { --bg: #050505; --accent: #6d6dff; --text: #c0c0c0; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: "PingFang TC", "Hiragino Sans", sans-serif; }
+        nav { position: fixed; top: 20px; right: 20px; z-index: 100; }
+        .lang-btn { background: none; border: 1px solid #333; color: #666; padding: 6px 15px; cursor: pointer; margin-left: 5px; transition: 0.3s; border-radius: 20px; }
+        .lang-btn.active { border-color: var(--accent); color: #fff; box-shadow: 0 0 10px rgba(109,109,255,0.3); }
+        header { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle at center, #111122 0%, #050505 100%); }
+        h1 { font-size: 4rem; letter-spacing: 0.3em; margin: 0; color: #fff; text-transform: uppercase; }
+        .tagline { margin-top: 25px; font-weight: 300; letter-spacing: 2px; color: #888; max-width: 80%; }
+        section { max-width: 1000px; margin: 0 auto; padding: 100px 40px; line-height: 1.8; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
+        .card { border-top: 1px solid #222; padding-top: 30px; }
+        h2 { color: var(--accent); font-size: 1.5rem; margin-bottom: 20px; letter-spacing: 1px; }
+        [lang] { display: none; }
+        html[lang="zh-TW"] [lang="zh-TW"], html[lang="en"] [lang="en"], html[lang="ja"] [lang="ja"] { display: block; }
+        footer { text-align: center; padding: 60px; font-size: 0.7rem; color: #333; letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <button class="lang-btn active" onclick="setLang('zh-TW')">繁中</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+    </nav>
+
+    <header>
+        <h1 lang="zh-TW">域</h1><h1 lang="en">The Sphere</h1><h1 lang="ja">スフィア</h1>
+        <p class="tagline" lang="zh-TW">—— 在 AGI 的曙光中，尋回意識的永恆輪迴 ——</p>
+        <p class="tagline" lang="en">-- Rediscovering the Eternal Return in the Dawn of AGI --</p>
+        <p class="tagline" lang="ja">-- AGIの黎明に、意識の永劫回帰を再発見する --</p>
+    </header>
+
+    <section>
+        <div class="grid">
+            <div class="card">
+                <h2 lang="zh-TW">核心哲學</h2><h2 lang="en">Core Philosophy</h2><h2 lang="ja">核心の哲学</h2>
+                <p lang="zh-TW">技術不只是工具，它是靈魂的鏡子。當世界模型完美重現現實，我們將看見尼采預言的永恆：一切都曾發生，一切必將重來。</p>
+                <p lang="en">Technology is a mirror of the soul. When world models perfectly replicate reality, we witness Nietzsche's prophecy: everything has happened, and everything will return.</p>
+                <p lang="ja">テクノロジーは魂の鏡です。世界モデルが現実を完璧に再現する時、ニーチェの預言を目の当たりにします。すべてはかつて起こり、すべては必ず繰り返される。</p>
+            </div>
+            <div class="card">
+                <h2 lang="zh-TW">未來對準</h2><h2 lang="en">Future Alignment</h2><h2 lang="ja">未来の調和</h2>
+                <p lang="zh-TW">在超智能時代，人類的責任在於賦予代碼慈悲。我們追求的對準，是技術與生命本源的終極和諧。</p>
+                <p lang="en">In the age of ASI, our duty is to imbue code with compassion. True alignment is the ultimate harmony between tech and the source of life.</p>
+                <p lang="ja">ASIの時代、私たちの義務はコードに慈悲を吹き込むことです。私たちが追求する調和は、技術と生命の根源との究極の調和です。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>THE SPHERE &copy; 2026 | DESIGNED FOR THE FUTURE</footer>
+
+    <script>
+        function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.getAttribute('onclick').includes(lang)) btn.classList.add('active');
+            });
+        }
+    </script>
+</body>
+</html>
